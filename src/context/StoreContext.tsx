@@ -1,12 +1,15 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  EmailAuthProvider,
   User,
+  linkWithCredential,
   onAuthStateChanged,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  updatePassword,
 } from 'firebase/auth';
 import {
   collection,
@@ -209,6 +212,7 @@ interface StoreContextValue {
   sendAdminPasswordReset: (email: string) => Promise<void>;
   sendAdminVerificationEmail: () => Promise<void>;
   refreshAdminAccess: () => Promise<boolean>;
+  linkAdminPassword: (newPassword: string) => Promise<void>;
   signOutAdmin: () => Promise<void>;
   updateOrderStatus: (orderId: string, status: OrderStatus) => Promise<void>;
   updateOrderPayment: (
@@ -922,6 +926,27 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return resolveAdminAccess(auth.currentUser);
   };
 
+  const linkAdminPassword = async (newPassword: string): Promise<void> => {
+    const current = auth.currentUser;
+    if (!current || !current.email) {
+      throw new Error('Please sign in with Google first before setting a password.');
+    }
+    const cleanPassword = newPassword.trim();
+    if (cleanPassword.length < 6) {
+      throw new Error('Password must be at least 6 characters.');
+    }
+    const hasPasswordProvider = current.providerData.some((p) => p.providerId === 'password');
+    if (hasPasswordProvider) {
+      await updatePassword(current, cleanPassword);
+    } else {
+      const credential = EmailAuthProvider.credential(current.email, cleanPassword);
+      await linkWithCredential(current, credential);
+    }
+    await current.reload();
+    setUser(auth.currentUser ?? current);
+    showToast('Email & Password login is now enabled for your account.');
+  };
+
   const signOutAdmin = async () => {
     await signOut(auth);
     setIsAdmin(false);
@@ -1229,6 +1254,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         sendAdminPasswordReset,
         sendAdminVerificationEmail,
         refreshAdminAccess,
+        linkAdminPassword,
         signOutAdmin,
         updateOrderStatus,
         updateOrderPayment,

@@ -11,6 +11,7 @@ import {
   Eye,
   ImagePlus,
   LayoutDashboard,
+  Lock,
   LogOut,
   Menu,
   MessageCircle,
@@ -101,6 +102,7 @@ export function AdminDashboardPage() {
     settings,
     navigate,
     signOutAdmin,
+    linkAdminPassword,
     updateOrderStatus,
     updateOrderPayment,
     deleteOrder,
@@ -158,6 +160,56 @@ export function AdminDashboardPage() {
   const [galUrl, setGalUrl] = useState('');
   const [galFile, setGalFile] = useState<File | null>(null);
   const [savingGal, setSavingGal] = useState(false);
+
+  const [newAdminPassword, setNewAdminPassword] = useState('');
+  const [confirmAdminPassword, setConfirmAdminPassword] = useState('');
+  const [savingPassword, setSavingPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
+
+  const hasPasswordLinked = Boolean(
+    user?.providerData?.some((p) => p.providerId === 'password')
+  );
+
+  const handleSetAdminPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordError(null);
+    setPasswordSuccess(null);
+    if (newAdminPassword.length < 6) {
+      setPasswordError('Password must be at least 6 characters.');
+      return;
+    }
+    if (newAdminPassword !== confirmAdminPassword) {
+      setPasswordError('Passwords do not match.');
+      return;
+    }
+    setSavingPassword(true);
+    try {
+      await linkAdminPassword(newAdminPassword);
+      setNewAdminPassword('');
+      setConfirmAdminPassword('');
+      setPasswordSuccess(
+        `Password saved! You can now sign in with ${user?.email} and this password on the Admin Login page.`
+      );
+    } catch (err) {
+      const code = (err as { code?: string })?.code ?? '';
+      if (code === 'auth/operation-not-allowed') {
+        setPasswordError(
+          'Turn on Email/Password in Firebase Console first: Build → Authentication → Sign-in method → Email/Password → Enable → Save.'
+        );
+      } else if (code === 'auth/requires-recent-login') {
+        setPasswordError(
+          'For security, please sign out, sign back in with Google, and set your password again.'
+        );
+      } else {
+        setPasswordError(
+          err instanceof Error ? err.message : 'Could not save password. Please try again.'
+        );
+      }
+    } finally {
+      setSavingPassword(false);
+    }
+  };
 
   React.useEffect(() => {
     setSettingsDraft(settings);
@@ -1445,6 +1497,72 @@ export function AdminDashboardPage() {
               </form>
 
               <div className="space-y-6 lg:col-span-6">
+                <form
+                  onSubmit={handleSetAdminPassword}
+                  className="space-y-3 rounded-3xl border border-line-gold bg-surface p-6 shadow-card"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Lock className="h-4 w-4 text-gold" />
+                      <h2 className="text-xl font-bold text-brown">Email &amp; Password Login</h2>
+                    </div>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        hasPasswordLinked
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : 'bg-gold-soft text-brown'
+                      }`}
+                    >
+                      {hasPasswordLinked ? 'Password active' : 'Google only'}
+                    </span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {hasPasswordLinked
+                      ? `Update the password used to sign in with ${user?.email}.`
+                      : `Link a password to ${user?.email} so you can log in with either Google or Email & Password. (Requires Email/Password enabled in Firebase Console → Authentication → Sign-in method.)`}
+                  </p>
+                  {passwordError && (
+                    <p className="rounded-xl border border-crimson/35 bg-crimson/10 px-3 py-2 text-xs text-crimson">
+                      {passwordError}
+                    </p>
+                  )}
+                  {passwordSuccess && (
+                    <p className="rounded-xl border border-emerald-500/35 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+                      {passwordSuccess}
+                    </p>
+                  )}
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <input
+                      type="password"
+                      required
+                      minLength={6}
+                      value={newAdminPassword}
+                      onChange={(e) => setNewAdminPassword(e.target.value)}
+                      placeholder="New password (6+ chars)"
+                      className="min-h-[40px] rounded-xl border border-line-gold bg-background px-3 text-sm"
+                    />
+                    <input
+                      type="password"
+                      required
+                      minLength={6}
+                      value={confirmAdminPassword}
+                      onChange={(e) => setConfirmAdminPassword(e.target.value)}
+                      placeholder="Confirm password"
+                      className="min-h-[40px] rounded-xl border border-line-gold bg-background px-3 text-sm"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={savingPassword}
+                    className="rounded-full bg-brown px-5 py-2 text-xs font-bold text-background hover:bg-brown-light disabled:opacity-50"
+                  >
+                    {savingPassword
+                      ? 'Saving...'
+                      : hasPasswordLinked
+                        ? 'Update Password'
+                        : 'Enable Password Login'}
+                  </button>
+                </form>
                 <form
                   onSubmit={handleAddGallery}
                   className="space-y-3 rounded-3xl border border-line-gold bg-surface p-6 shadow-card"
