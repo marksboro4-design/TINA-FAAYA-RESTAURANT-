@@ -38,13 +38,13 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 md:px-6">
-        {/* Left: Tina Faaya Restaurant Brand */}
+        {/* Left: Habtish Fiyel Tibs Brand */}
         <button
           type="button"
           onClick={() => navigate('home', 'home')}
           className="shrink-0 whitespace-nowrap font-display text-[28px] font-bold tracking-tight text-background transition-colors hover:text-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded md:text-[36px]"
         >
-          Tina Faaya <span className="text-gold">Restaurant</span>
+          Habtish Fiyel <span className="text-gold">Tibs</span>
         </button>
 
         {/* Center: Clean evenly spaced bold navigation */}

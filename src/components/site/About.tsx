@@ -1,4 +1,4 @@
-import { BRAND_STOREFRONT_IMAGE } from '@/src/data/tinaFaaya';
+import { FOOD_IMAGES } from '@/src/data/tinaFaaya';
 import { useStore } from '@/src/context/StoreContext';
 import { FoodPlateVisual } from './FoodPlateVisual';
 
@@ -10,10 +10,10 @@ export function AboutSection() {
       <div className="grid items-stretch lg:grid-cols-2">
         <div className="relative aspect-[4/3] bg-surface-soft lg:aspect-auto lg:h-full">
           <FoodPlateVisual
-            src={BRAND_STOREFRONT_IMAGE}
-            alt="Tina Faaya Restaurant entrance glowing in evening celebration"
-            title="Tina Faaya Restaurant"
-            amharic="ቲና ፋያ"
+            src={FOOD_IMAGES.fiyelTibs}
+            alt="Sizzling Habtish Fiyel Tibs served in a traditional clay shekla skillet with teff injera, awaze, and senafich"
+            title="Habtish Fiyel Tibs"
+            amharic="ፍየል ጥብስ"
             className="h-full w-full object-cover object-center"
           />
         </div>
@@ -28,9 +28,9 @@ export function AboutSection() {
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">
             At <strong className="font-semibold text-brown">{settings.restaurantName}</strong>,
             every gathering is a celebration of culture, generosity, and freshly prepared food.
-            Our kitchen honors classic recipes passed down across generations—hand-cutting prime
-            Kurt to order, dressing Ina Kitfo with pure aromatic niter kibbeh, and simmering rich
-            Berbere sauces with care.
+            Our kitchen honors classic recipes passed down across generations—sizzling prime
+            Fiyel Tibs to order in clay skillets, hand-cutting fresh Kurt, and dressing Ina Kitfo
+            with pure aromatic niter kibbeh.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             Dine comfortably with family in our warm dining room, or order online for quick
@@ -40,7 +40,7 @@ export function AboutSection() {
           <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-line pt-7">
             <div>
               <dt className="text-xs text-muted-foreground">House specialties</dt>
-              <dd className="mt-1 font-display text-2xl font-bold text-brown">Kurt &amp; Kitfo</dd>
+              <dd className="mt-1 font-display text-2xl font-bold text-brown">Fiyel Tibs &amp; Kurt</dd>
             </div>
             <div>
               <dt className="text-xs text-muted-foreground">Ingredients</dt>

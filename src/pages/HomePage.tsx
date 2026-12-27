@@ -1,19 +1,23 @@
-import { ArrowRight, MessageCircle, ShoppingBag } from 'lucide-react';
-import { FOOD_IMAGES } from '@/src/data/tinaFaaya';
+import { useState } from 'react';
+import { ArrowRight, CalendarDays, MapPin, MessageCircle, ShoppingBag } from 'lucide-react';
+import { FOOD_IMAGES, getGoogleDirectionsUrl } from '@/src/data/tinaFaaya';
 import { useStore } from '@/src/context/StoreContext';
 import { FoodPlateVisual } from '@/src/components/site/FoodPlateVisual';
 import { MenuGrid } from '@/src/components/site/MenuGrid';
 import { AboutSection } from '@/src/components/site/About';
 import { ReviewsSection } from '@/src/components/site/Reviews';
 import { ContactSection, GallerySection } from '@/src/components/site/HomeExtras';
+import { ReserveTableModal } from '@/src/components/site/ReserveTableModal';
 
 export function HomePage() {
   const { navigate, settings, menuItems } = useStore();
-  const extraCount = Math.max(0, menuItems.length - menuItems.filter((m) => m.isFeatured).slice(0, 5).length);
+  const [reserveOpen, setReserveOpen] = useState(false);
+  const extraCount = Math.max(0, menuItems.length - menuItems.filter((m) => m.isFeatured).slice(0, 6).length);
   const whatsappClean = settings.whatsapp.replace(/[^0-9]/g, '');
   const whatsappUrl = `https://wa.me/${whatsappClean}?text=${encodeURIComponent(
-    'Hello Tina Faaya Restaurant! I would like to order Kurt or Ina Kitfo.'
+    'Hello Habtish Fiyel Tibs! I would like to order Fiyel Tibs, Kurt, or Ina Kitfo.'
   )}`;
+  const directionsUrl = getGoogleDirectionsUrl(settings.address);
 
   return (
     <div className="bg-background">
@@ -24,8 +28,8 @@ export function HomePage() {
       >
         <FoodPlateVisual
           src={FOOD_IMAGES.heroFeast}
-          alt="Abundant Ethiopian dining table feast with Kurt, Kitfo, ayib, gomen, and jebena coffee at Tina Faaya Restaurant"
-          title="Tina Faaya Restaurant"
+          alt="Abundant Ethiopian dining table feast with Fiyel Tibs, Kurt, Kitfo, ayib, gomen, and jebena coffee at Habtish Fiyel Tibs"
+          title="Habtish Fiyel Tibs"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
         <div className="hero-warm-scrim absolute inset-0 -z-10" />
@@ -33,14 +37,14 @@ export function HomePage() {
         <div className="mx-auto w-full max-w-7xl px-4 py-20 md:px-6 md:py-28">
           <div className="max-w-2xl animate-rise-in">
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-gold-soft drop-shadow-sm">
-              Tina Faaya Restaurant · ቁርጥና ክትፎ
+              Habtish Fiyel Tibs · ፍየል ጥብስ
             </p>
             <h1 className="mt-4 font-display text-5xl font-bold leading-[1.02] text-white drop-shadow-[0_2px_18px_rgba(30,15,8,0.45)] md:text-7xl">
               Authentic Ethiopian Taste &amp; Hospitality
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-background/95 drop-shadow-[0_1px_10px_rgba(30,15,8,0.4)]">
-              Celebrate traditional flavors crafted fresh every day — Special Kurt, Ina Kitfo,
-              sizzling Tibs, and classic Ethiopian dishes ready for dine-in, pickup, or delivery.
+              Celebrate traditional flavors crafted fresh every day — Special Fiyel Tibs, prime
+              Kurt, Ina Kitfo, and classic Ethiopian dishes ready for dine-in, pickup, or delivery.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -55,16 +59,26 @@ export function HomePage() {
 
               <button
                 type="button"
-                onClick={() => navigate('menu')}
+                onClick={() => setReserveOpen(true)}
                 className="inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full border border-white/80 bg-brown-deep/45 px-7 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-brown"
               >
-                <span>View Menu</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                <span>Reserve a Table</span>
               </button>
+
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full border border-gold/65 bg-brown-deep/45 px-6 py-3 text-sm font-semibold text-gold-soft backdrop-blur-sm transition-colors hover:bg-gold hover:text-gold-foreground"
+              >
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                <span>Get Directions</span>
+              </a>
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-5 text-sm font-medium text-background/95">
-              <span>Pickup &amp; Delivery</span>
+              <span>{settings.address}</span>
               <span aria-hidden="true" className="text-gold-soft">·</span>
               <span>Telebirr · CBE Birr · Cash</span>
               <a
@@ -92,9 +106,9 @@ export function HomePage() {
               Featured Menu
             </h2>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-              Our signature Kurt, Ina Kitfo, sizzling Tibs, Doro Wot, and clay-pot Shiro—prepared
-              fresh every day. Explore our full menu for breakfast, meat dishes, fasting platters,
-              and drinks.
+              Our signature Fiyel Tibs, Kurt, Ina Kitfo, sizzling Beef Tibs, Doro Wot, and clay-pot
+              Shiro—prepared fresh every day. Explore our full menu for breakfast, meat dishes,
+              fasting platters, and drinks.
             </p>
           </div>
           <button
@@ -107,7 +121,7 @@ export function HomePage() {
           </button>
         </div>
 
-        <MenuGrid featuredOnly showFilters={false} limit={5} />
+        <MenuGrid featuredOnly showFilters={false} limit={6} />
 
         <div className="mt-12 flex flex-col items-center justify-center gap-4 text-center sm:flex-row">
           <button
@@ -153,6 +167,8 @@ export function HomePage() {
       <section id="contact" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-24 md:px-6">
         <ContactSection />
       </section>
+
+      <ReserveTableModal open={reserveOpen} onClose={() => setReserveOpen(false)} />
     </div>
   );
 }

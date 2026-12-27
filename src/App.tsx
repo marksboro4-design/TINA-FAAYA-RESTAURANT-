@@ -35,7 +35,7 @@ class ErrorBoundary extends React.Component<
             Something went wrong
           </h1>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
-            Please refresh the page to continue ordering from Tina Faaya Restaurant.
+            Please refresh the page to continue ordering from Habtish Fiyel Tibs.
           </p>
           <button
             type="button"

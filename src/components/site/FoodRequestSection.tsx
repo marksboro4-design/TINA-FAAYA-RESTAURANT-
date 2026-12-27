@@ -107,7 +107,7 @@ export function FoodRequestSection() {
                   <div className="mt-5 flex flex-wrap gap-3">
                     <a
                       href={`https://wa.me/${whatsappClean}?text=${encodeURIComponent(
-                        `Hello Tina Faaya Restaurant! I submitted a special dish request: ${submitted.requestedFood} (${submitted.quantity}).`
+                        `Hello Habtish Fiyel Tibs! I submitted a special dish request: ${submitted.requestedFood} (${submitted.quantity}).`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

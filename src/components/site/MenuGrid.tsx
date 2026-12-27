@@ -51,7 +51,7 @@ export function MenuGrid({
         return false;
       }
       return true;
-    });
+    }).sort((a, b) => a.sortOrder - b.sortOrder);
     return limit ? list.slice(0, limit) : list;
   }, [menuItems, featuredOnly, selectedCategory, search, limit]);
 

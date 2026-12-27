@@ -10,6 +10,7 @@ export const FOOD_IMAGES = {
   beyaynetu: '/src/assets/images/tina_faaya_beyaynetu_platter_1798371512577.jpg',
   sheklaTibs: '/src/assets/images/tina_faaya_shekla_tibs_1798371513735.jpg',
   breakfastChechebsa: '/src/assets/images/tina_faaya_breakfast_chechebsa_1798371513773.jpg',
+  fiyelTibs: '/src/assets/images/habtsh_fiyel_tibs_special_1798385091745.jpg',
 } as const;
 
 export type MenuCategory =
@@ -139,80 +140,49 @@ export interface RestaurantSettingsRecord {
 }
 
 export const DEFAULT_SETTINGS: RestaurantSettingsRecord = {
-  restaurantName: 'Tina Faaya Restaurant',
-  tagline: 'Authentic Kurt, Ina Kitfo & Traditional Ethiopian Cuisine',
+  restaurantName: 'Habtish Fiyel Tibs',
+  tagline: 'Authentic Fiyel Tibs, Kurt, Ina Kitfo & Traditional Ethiopian Cuisine',
   phone: '+251 91 124 8890',
   whatsapp: '251911248890',
   email: 'info@tinafaaya.com',
-  address: '2FRJ+3RW Awasa Town, Hawassa, Ethiopia',
+  address: '2FWG+RMP, Hawassa, Ethiopia',
   hours: 'Open Daily · 09:00 AM – 10:30 PM',
   deliveryFee: 60,
   acceptingOrders: true,
 };
 
-export const SOCIAL_LINKS = {
-  facebook:
-    'https://www.facebook.com/100083199098666/posts/tina-faya-kurt-ena-kitfo-around-turufat-beside-the-new-rome-1960-2-kg-kurt-1900/171296722177102/',
-  tiktok:
-    'https://www.tiktok.com/@reviewhawassa/video/7706895463923977493?is_from_webapp=1&sender_device=pc',
-  instagram: 'https://www.instagram.com/p/DYQOS_LouaI/',
+export const LOCATION_COORDS = {
+  plusCode: '2FWG+RMP',
+  label: '2FWG+RMP, Hawassa, Ethiopia',
+  lat: 7.047087,
+  lng: 38.476703,
 } as const;
 
-export interface SocialHighlightItem {
-  id: string;
-  platform: 'TikTok' | 'Instagram' | 'Facebook';
-  handle: string;
-  title: string;
-  caption: string;
-  url: string;
-  embedUrl: string;
-  previewImage: string;
-  ctaLabel: string;
+export function getGoogleDirectionsUrl(address?: string): string {
+  const dest = address?.trim() || `${LOCATION_COORDS.lat},${LOCATION_COORDS.lng}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
 }
 
-export const SOCIAL_HIGHLIGHTS: SocialHighlightItem[] = [
-  {
-    id: 'social-tiktok',
-    platform: 'TikTok',
-    handle: '@reviewhawassa',
-    title: 'Featured Hawassa Food Review',
-    caption:
-      'Watch the full video spotlight of Tina Faaya’s Kurt and Ina Kitfo experience on TikTok.',
-    url: SOCIAL_LINKS.tiktok,
-    embedUrl: 'https://www.tiktok.com/embed/v2/7706895463923977493',
-    previewImage: FOOD_IMAGES.kitfoSpecial,
-    ctaLabel: 'Watch on TikTok',
-  },
-  {
-    id: 'social-instagram',
-    platform: 'Instagram',
-    handle: 'Instagram Post',
-    title: 'Fresh Off the Platter',
-    caption:
-      'See our latest photos, signature dishes, and daily moments shared directly on Instagram.',
-    url: SOCIAL_LINKS.instagram,
-    embedUrl: 'https://www.instagram.com/p/DYQOS_LouaI/embed/',
-    previewImage: FOOD_IMAGES.kurtSpecial,
-    ctaLabel: 'View on Instagram',
-  },
-  {
-    id: 'social-facebook',
-    platform: 'Facebook',
-    handle: 'Facebook Post',
-    title: 'Tina Faaya Kurt & Kitfo Spotlight',
-    caption:
-      'Check out our featured Facebook post highlighting our Turufat location and Kurt specials.',
-    url: SOCIAL_LINKS.facebook,
-    embedUrl: `https://www.facebook.com/plugins/post.php?href=${encodeURIComponent(
-      SOCIAL_LINKS.facebook
-    )}&show_text=true&width=500`,
-    previewImage: BRAND_STOREFRONT_IMAGE,
-    ctaLabel: 'View on Facebook',
-  },
-];
+export function getGoogleReviewsUrl(restaurantName = 'Habtish Fiyel Tibs'): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${restaurantName} ${LOCATION_COORDS.plusCode} Hawassa`
+  )}`;
+}
 
 export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
   // --- FEATURED / CHEF'S SPECIALS (Shown on Homepage) ---
+  {
+    name: 'Special Fiyel Tibs',
+    amharic: 'ፍየል ጥብስ',
+    category: 'Meat Dishes',
+    description:
+      'Our signature tender goat meat cubes seared sizzling hot in a traditional clay shekla with aromatic niter kibbeh, caramelized red onions, jalapeño, rosemary, awaze, and soft teff injera.',
+    price: 720,
+    available: true,
+    imageUrl: FOOD_IMAGES.fiyelTibs,
+    isFeatured: true,
+    sortOrder: 1,
+  },
   {
     name: 'Special Kurt',
     amharic: 'ቁርጥ',
@@ -223,7 +193,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.kurtSpecial,
     isFeatured: true,
-    sortOrder: 1,
+    sortOrder: 2,
   },
   {
     name: 'Ina Kitfo',
@@ -235,7 +205,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.kitfoSpecial,
     isFeatured: true,
-    sortOrder: 2,
+    sortOrder: 3,
   },
   {
     name: 'Sizzling Beef Tibs',
@@ -247,7 +217,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.beefTibs,
     isFeatured: true,
-    sortOrder: 3,
+    sortOrder: 4,
   },
   {
     name: 'Classic Doro Wot',
@@ -259,7 +229,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.doroWot,
     isFeatured: true,
-    sortOrder: 4,
+    sortOrder: 5,
   },
   {
     name: 'Golden Clay-Pot Shiro',
@@ -271,7 +241,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.shiroBuna,
     isFeatured: true,
-    sortOrder: 5,
+    sortOrder: 6,
   },
 
   // --- MORE TRADITIONAL ETHIOPIAN SPECIALTIES ---
@@ -285,7 +255,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.beyaynetu,
     isFeatured: false,
-    sortOrder: 6,
+    sortOrder: 7,
   },
   {
     name: 'Gomen (Braised Collard Greens)',
@@ -297,7 +267,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.beyaynetu,
     isFeatured: false,
-    sortOrder: 7,
+    sortOrder: 8,
   },
   {
     name: 'Misir Wot',
@@ -309,7 +279,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.beyaynetu,
     isFeatured: false,
-    sortOrder: 8,
+    sortOrder: 9,
   },
   {
     name: 'Alicha Wot',
@@ -321,7 +291,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.beyaynetu,
     isFeatured: false,
-    sortOrder: 9,
+    sortOrder: 10,
   },
   {
     name: 'Traditional Firfir',
@@ -333,7 +303,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.heroFeast,
     isFeatured: false,
-    sortOrder: 10,
+    sortOrder: 11,
   },
 
   // --- MEAT DISHES ---
@@ -347,7 +317,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.beefTibs,
     isFeatured: false,
-    sortOrder: 11,
+    sortOrder: 12,
   },
   {
     name: 'Shekla Tibs',
@@ -359,7 +329,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.sheklaTibs,
     isFeatured: false,
-    sortOrder: 12,
+    sortOrder: 13,
   },
   {
     name: 'Special Lamb Tibs',
@@ -371,7 +341,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.sheklaTibs,
     isFeatured: false,
-    sortOrder: 13,
+    sortOrder: 14,
   },
 
   // --- BREAKFAST MENU ---
@@ -385,7 +355,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.breakfastChechebsa,
     isFeatured: false,
-    sortOrder: 14,
+    sortOrder: 15,
   },
   {
     name: 'Breakfast Quanta Firfir',
@@ -397,7 +367,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.heroFeast,
     isFeatured: false,
-    sortOrder: 15,
+    sortOrder: 16,
   },
   {
     name: 'Kinche',
@@ -409,7 +379,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.breakfastChechebsa,
     isFeatured: false,
-    sortOrder: 16,
+    sortOrder: 17,
   },
   {
     name: 'Fatira',
@@ -421,7 +391,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.breakfastChechebsa,
     isFeatured: false,
-    sortOrder: 17,
+    sortOrder: 18,
   },
   {
     name: 'Special Ful',
@@ -433,7 +403,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.breakfastChechebsa,
     isFeatured: false,
-    sortOrder: 18,
+    sortOrder: 19,
   },
 
   // --- DRINKS ---
@@ -447,7 +417,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.shiroBuna,
     isFeatured: false,
-    sortOrder: 19,
+    sortOrder: 20,
   },
   {
     name: 'Ethiopian Spiced Tea',
@@ -459,7 +429,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.breakfastChechebsa,
     isFeatured: false,
-    sortOrder: 20,
+    sortOrder: 21,
   },
   {
     name: 'Fresh Seasonal Juice',
@@ -471,7 +441,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: '',
     isFeatured: false,
-    sortOrder: 21,
+    sortOrder: 22,
   },
   {
     name: 'Soft Drinks',
@@ -483,7 +453,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: '',
     isFeatured: false,
-    sortOrder: 22,
+    sortOrder: 23,
   },
   {
     name: 'Traditional Honey Tej',
@@ -495,7 +465,7 @@ export const INITIAL_MENU_SEED: Omit<MenuItemRecord, 'id'>[] = [
     available: true,
     imageUrl: FOOD_IMAGES.heroFeast,
     isFeatured: false,
-    sortOrder: 23,
+    sortOrder: 24,
   },
 ];
 
@@ -504,9 +474,9 @@ export const DEFAULT_REVIEWS: ReviewRecord[] = [
     id: 'tf-rev-1',
     author: 'Yohannes Mekonnen',
     rating: 5,
-    dish: 'Special Kurt',
+    dish: 'Special Fiyel Tibs',
     comment:
-      'The cleanest, freshest kurt platter I have had in years. The awaze and senafich balance every bite, and the warm dining atmosphere feels truly special.',
+      'Best sizzling Fiyel Tibs in Hawassa. Tender goat meat, fresh rosemary and awaze, and the warm dining hospitality makes every visit memorable.',
     dateLabel: 'December 2026',
   },
   {
@@ -522,9 +492,9 @@ export const DEFAULT_REVIEWS: ReviewRecord[] = [
     id: 'tf-rev-3',
     author: 'Kebede Tesfaye',
     rating: 5,
-    dish: 'Sizzling Beef Tibs',
+    dish: 'Special Kurt',
     comment:
-      'Brought visiting family here for Sunday lunch—everyone praised the Doro Wot, Tibs, and freshly brewed coffee. Hospitality at its finest.',
+      'Brought visiting family here for Sunday lunch—everyone praised the Fiyel Tibs, Kurt, and freshly brewed coffee. Easy to find near 2FWG+RMP.',
     dateLabel: 'November 2026',
   },
 ];
@@ -553,9 +523,9 @@ export const DEFAULT_GALLERY: GalleryItemRecord[] = [
   },
   {
     id: 'tf-gal-4',
-    title: 'Our Welcoming Entrance',
-    caption: 'Tina Faaya Restaurant shining bright during evening celebrations.',
-    imageUrl: BRAND_STOREFRONT_IMAGE,
+    title: 'Signature Fiyel Tibs',
+    caption: 'Sizzling spiced goat meat served hot in a traditional clay shekla with awaze and injera.',
+    imageUrl: FOOD_IMAGES.fiyelTibs,
     category: 'Atmosphere',
   },
 ];

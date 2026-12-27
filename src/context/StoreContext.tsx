@@ -428,13 +428,27 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const unsub = onSnapshot(doc(db, 'settings', 'main'), (snap) => {
       if (!snap.exists()) return;
       const data = snap.data();
+      const rawName = String(data.restaurantName ?? DEFAULT_SETTINGS.restaurantName).trim();
+      const rawTagline = String(data.tagline ?? DEFAULT_SETTINGS.tagline).trim();
+      const rawAddress = String(data.address ?? DEFAULT_SETTINGS.address).trim();
       setSettings({
-        restaurantName: String(data.restaurantName ?? DEFAULT_SETTINGS.restaurantName),
-        tagline: String(data.tagline ?? DEFAULT_SETTINGS.tagline),
+        restaurantName:
+          !rawName ||
+          rawName === 'Tina Faaya Restaurant' ||
+          rawName === 'Habtsh Fiyel Tibs'
+            ? DEFAULT_SETTINGS.restaurantName
+            : rawName,
+        tagline:
+          !rawTagline || rawTagline === 'Authentic Kurt, Ina Kitfo & Traditional Ethiopian Cuisine'
+            ? DEFAULT_SETTINGS.tagline
+            : rawTagline,
         phone: String(data.phone ?? DEFAULT_SETTINGS.phone),
         whatsapp: String(data.whatsapp ?? DEFAULT_SETTINGS.whatsapp),
         email: String(data.email ?? DEFAULT_SETTINGS.email),
-        address: String(data.address ?? DEFAULT_SETTINGS.address),
+        address:
+          !rawAddress || rawAddress.includes('2FRJ+3RW')
+            ? DEFAULT_SETTINGS.address
+            : rawAddress,
         hours: String(data.hours ?? DEFAULT_SETTINGS.hours),
         deliveryFee: Number(data.deliveryFee ?? DEFAULT_SETTINGS.deliveryFee),
         acceptingOrders:
@@ -1097,7 +1111,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         });
       });
       await batch.commit();
-      showToast('Tina Faaya menu saved to database.');
+      showToast('Habtish Fiyel Tibs menu saved to database.');
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, 'menuItems');
     }

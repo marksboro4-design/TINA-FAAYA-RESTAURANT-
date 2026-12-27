@@ -291,7 +291,7 @@ export function AdminDashboardPage() {
       <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center">
         <h1 className="font-display text-4xl font-bold text-brown">Admin Sign-In Required</h1>
         <p className="mt-2 max-w-md text-sm text-muted-foreground">
-          Sign in with an authorized Tina Faaya Restaurant owner account to confirm payments and
+          Sign in with an authorized Habtish Fiyel Tibs owner account to confirm payments and
           manage orders.
         </p>
         <button
@@ -495,7 +495,7 @@ export function AdminDashboardPage() {
       >
         <div className="flex h-16 items-center justify-between border-b border-gold/25 px-5">
           <div>
-            <p className="font-display text-2xl font-bold text-gold">Tina Faaya</p>
+            <p className="font-display text-xl font-bold leading-tight text-gold">Habtish Fiyel Tibs</p>
             <p className="text-[11px] text-background/75">Restaurant Admin</p>
           </div>
           <button
@@ -1243,7 +1243,7 @@ export function AdminDashboardPage() {
                               </a>
                               <a
                                 href={`https://wa.me/${cleanWa}?text=${encodeURIComponent(
-                                  `Hello ${req.customerName}, regarding your special dish request at Tina Faaya Restaurant (${req.requestedFood} - ${req.quantity}):`
+                                  `Hello ${req.customerName}, regarding your special dish request at Habtish Fiyel Tibs (${req.requestedFood} - ${req.quantity}):`
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"

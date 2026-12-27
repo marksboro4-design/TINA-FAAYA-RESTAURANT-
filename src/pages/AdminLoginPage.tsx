@@ -236,9 +236,9 @@ export function AdminLoginPage() {
     <div className="grid min-h-screen bg-background lg:grid-cols-2">
       <div className="relative hidden overflow-hidden lg:block">
         <FoodPlateVisual
-          src={FOOD_IMAGES.heroFeast}
-          alt="Tina Faaya Restaurant dining table feast"
-          title="Tina Faaya Restaurant"
+          src={FOOD_IMAGES.fiyelTibs}
+          alt="Habtish Fiyel Tibs signature dish"
+          title="Habtish Fiyel Tibs"
           className="h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brown-deep/85 via-brown-deep/35 to-brown-deep/15" />
@@ -247,7 +247,7 @@ export function AdminLoginPage() {
             Management Portal
           </p>
           <h2 className="mt-2 font-display text-4xl font-bold text-white">
-            Tina Faaya Restaurant
+            Habtish Fiyel Tibs
           </h2>
           <p className="mt-2 max-w-md text-sm text-background/90">
             Confirm Telebirr and CBE Birr payments, manage incoming pickup and delivery orders,

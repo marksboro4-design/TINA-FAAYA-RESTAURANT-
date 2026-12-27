@@ -101,7 +101,7 @@ export function OrderPage() {
   if (confirmed) {
     const statusIndex = Math.max(0, PAYMENT_STATUSES.indexOf(confirmed.paymentStatus));
     const waText = encodeURIComponent(
-      `Hello Tina Faaya Restaurant! Order ${confirmed.orderNumber} (${confirmed.orderType}) — ${confirmed.itemSummary}. Total: ${formatETB(confirmed.total)}. Payment: ${confirmed.paymentMethod}${confirmed.paymentReference ? ` (Ref: ${confirmed.paymentReference})` : ''}.`
+      `Hello Habtish Fiyel Tibs! Order ${confirmed.orderNumber} (${confirmed.orderType}) — ${confirmed.itemSummary}. Total: ${formatETB(confirmed.total)}. Payment: ${confirmed.paymentMethod}${confirmed.paymentReference ? ` (Ref: ${confirmed.paymentReference})` : ''}.`
     );
 
     return (
@@ -118,7 +118,7 @@ export function OrderPage() {
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 Order <strong className="text-brown">{confirmed.orderNumber}</strong> (
-                {confirmed.orderType}) has been received by Tina Faaya Restaurant.
+                {confirmed.orderType}) has been received by Habtish Fiyel Tibs.
               </p>
               <p className="mt-2 text-xs font-medium text-muted-foreground">
                 {confirmed.notificationStatus === 'sent'
@@ -437,8 +437,8 @@ export function OrderPage() {
                     Pay using {paymentMethod}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Send <strong className="text-brown">{formatETB(total)}</strong> to Tina Faaya
-                    Restaurant (<span className="tabular-nums font-medium">{settings.phone}</span>),
+                    Send <strong className="text-brown">{formatETB(total)}</strong> to Habtish Fiyel
+                    Tibs (<span className="tabular-nums font-medium">{settings.phone}</span>),
                     then enter your payment details below for quick confirmation.
                   </p>
 
