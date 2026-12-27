@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Tina Faaya Restaurant administrator account record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["owner", "manager"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user display profile (no PII stored here).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII isolated under user private subcollection.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A Tina Faaya Restaurant menu dish or drink.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "amharic": { "type": "string", "maxLength": 80 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Traditional Ethiopian Specialties",
+            "Meat Dishes",
+            "Breakfast Menu",
+            "Drinks",
+            "Traditional Ethiopian Foods",
+            "Kurt Special",
+            "Kitfo Special",
+            "Ethiopian Traditional Food"
+          ]
+        },
+        "description": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "price": { "type": "number" },
+        "available": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "isFeatured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "description", "price", "available", "isFeatured", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer online food order submitted to Tina Faaya Restaurant with Ethiopian payment tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "address": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "orderType": { "type": "string", "enum": ["Pickup", "Delivery"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "paymentMethod": { "type": "string", "enum": ["Telebirr", "CBE Birr", "Cash on Delivery"] },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Pending Payment", "Payment Submitted", "Payment Confirmed", "Preparing Order", "Ready", "Delivered"]
+        },
+        "paymentPhone": { "type": "string", "maxLength": 32 },
+        "paymentReference": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Preparing", "Ready", "Delivered", "Cancelled", "Completed", "Accepted"]
+        },
+        "notificationStatus": {
+          "type": "string",
+          "enum": ["pending", "sent", "failed", "not_configured"]
+        },
+        "notificationProvider": { "type": "string", "maxLength": 40 },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "itemCount": { "type": "number" },
+        "itemSummary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "phone",
+        "address",
+        "orderType",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "subtotal",
+        "deliveryFee",
+        "total",
+        "itemCount",
+        "itemSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item belonging to a customer order.",
+      "type": "object",
+      "properties": {
+        "menuItemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "unitPrice": { "type": "number" },
+        "quantity": { "type": "number" },
+        "lineTotal": { "type": "number" },
+        "spiceLevel": { "type": "string", "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["menuItemId", "name", "unitPrice", "quantity", "lineTotal"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public customer dining review for Tina Faaya Restaurant.",
+      "type": "object",
+      "properties": {
+        "author": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "dish": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "comment": { "type": "string", "minLength": 6, "maxLength": 500 },
+        "dateLabel": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["author", "rating", "dish", "comment", "dateLabel", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Restaurant gallery showcase photo.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "caption": { "type": "string", "maxLength": 200 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "category": { "type": "string", "enum": ["Atmosphere", "Kurt", "Kitfo", "Tradition"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "imageUrl", "category", "createdAt"]
+    },
+    "RestaurantSettings": {
+      "title": "RestaurantSettings",
+      "description": "Global storefront settings controlled by Tina Faaya admins.",
+      "type": "object",
+      "properties": {
+        "restaurantName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 240 },
+        "hours": { "type": "string", "maxLength": 120 },
+        "deliveryFee": { "type": "number" },
+        "acceptingOrders": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["restaurantName", "phone", "address", "hours", "deliveryFee", "acceptingOrders", "updatedAt"]
+    },
+    "FoodRequest": {
+      "title": "FoodRequest",
+      "description": "Custom special dish request submitted by a Tina Faaya Restaurant customer.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "requestedFood": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "quantity": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Reviewing", "Accepted", "Completed", "Cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "phone", "requestedFood", "quantity", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Authorized restaurant admin accounts." },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Non-PII public user profile records." },
+    "/users/{uid}/private/info": { "schema": { "$ref": "#/entities/UserPrivateInfo" }, "description": "Isolated private PII for authenticated users." },
+    "/menuItems/{itemId}": { "schema": { "$ref": "#/entities/MenuItem" }, "description": "Public menu items managed by Tina Faaya admins." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer food orders with Ethiopian payment tracking." },
+    "/orders/{orderId}/items/{itemId}": { "schema": { "$ref": "#/entities/OrderItem" }, "description": "Line items belonging to a specific order." },
+    "/foodRequests/{requestId}": { "schema": { "$ref": "#/entities/FoodRequest" }, "description": "Custom dish requests submitted by customers for admin review." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Public customer reviews." },
+    "/gallery/{photoId}": { "schema": { "$ref": "#/entities/GalleryItem" }, "description": "Restaurant photography gallery items." },
+    "/settings/{docId}": { "schema": { "$ref": "#/entities/RestaurantSettings" }, "description": "Storefront contact, delivery fee, and hours settings." }
+  }
+}
